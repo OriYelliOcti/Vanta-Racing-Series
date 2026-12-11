@@ -70,6 +70,8 @@
     const teamRow = standings.teams.find((row) => row.team === team.key) || {};
     const drivers = Object.values(team.slots || {})
       .flatMap((slot) => slot.members || [])
+      // A member can hold two FIA seats; list that person once.
+      .filter((member, index, all) => all.findIndex((other) => other.id === member.id) === index)
       .map((member) => {
         const scored = standings.drivers.find((row) => row.driver === member.name) || {};
         const seat = profileLine(member).trim();

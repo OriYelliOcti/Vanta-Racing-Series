@@ -63,22 +63,25 @@ Rounds in `results.json` flagged `"demo": true` would show a **Demo data** banne
 none are published. Fantasy picks come from the lineup drivers, so the
 championship is playable before the first points are scored.
 
-## Lineups every five hours
+## Lineups update themselves
 
 `tools/sync_lineups.py` reads the guild roles, matches each member's team role and
 staff role, and rewrites `data/lineups.json`. It only fills a seat when someone
 carries **both** the team role and the slot role — no guessing.
 
-```bash
-# once, to check
-VRS_TOKEN_FILE=~/vrs-token.txt python tools/sync_lineups.py
+`.github/workflows/update-lineups.yml` runs the sync every five hours and on
+demand from the Actions tab, then commits `data/lineups.json`. Pages publishes
+the commit about a minute later. The workflow needs the `DISCORD_TOKEN`
+repository secret: the VRS bot token.
 
-# cron: every five hours
-0 */5 * * * cd ~/vrs-site && ~/vanta-bot/.venv/bin/python tools/sync_lineups.py
+```bash
+# manual run on a machine that holds the bot token
+VRS_TOKEN_FILE=~/vrs-token.txt python tools/sync_lineups.py
 ```
 
-Environment: `VRS_GUILD_ID`, `VRS_TOKEN_FILE` (file containing the bot token),
-`VRS_BRIDGE`, `VRS_BRIDGE_TOKEN`.
+Environment: `DISCORD_TOKEN` (used by the workflow), `VRS_GUILD_ID`,
+`VRS_TOKEN_FILE` (file containing the bot token), `VRS_BRIDGE`,
+`VRS_BRIDGE_TOKEN`.
 
 ## The FIA desk (the extra door)
 

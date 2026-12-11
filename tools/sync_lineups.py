@@ -60,6 +60,9 @@ ORG_SLOTS = {
 
 
 def token():
+    direct = os.getenv("DISCORD_TOKEN", "").strip()
+    if direct:
+        return direct
     try:
         raw = open(TOKEN_FILE, encoding="utf-8", errors="ignore").read()
     except FileNotFoundError:
@@ -153,7 +156,12 @@ def main():
                 user = person.get("user", {})
                 display = person.get("nick") or user.get("global_name") or user.get("username") or "unknown"
                 # Nicknames carry "Name | Team | Number | Country"; the grid shows the name.
-                display = display.split(" | ")[0].strip() or display
+                name = display.split(" | ")[0].strip()
+                if not name or "…" in name:
+                    # A long team/number/country tail can make the bot shorten the
+                    # name to "…" or "Ro…". Prefer the untruncated Discord name.
+                    name = (user.get("global_name") or user.get("username") or "").strip() or name
+                display = name or display
                 for slot_key, slot_label in team_slots:
                     rid = slot_roles.get(slot_key, {}).get("id")
                     if rid and rid in person.get("roles", []):

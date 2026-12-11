@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T13:41:49+00:00",
+  "generatedAt": "2026-12-11T17:57:26+00:00",
   "source": "discord-roles",
   "guildId": "1567277556661616770",
   "teams": [
@@ -13,7 +13,12 @@
         "boss": {
           "roleId": "1567289241824657429",
           "label": "💼 Team Boss",
-          "members": []
+          "members": [
+            {
+              "id": "1381166624387760209",
+              "name": "[UWU]Lamgd1"
+            }
+          ]
         },
         "principal": {
           "roleId": "1567289247952801842",
@@ -28,7 +33,16 @@
         "driver": {
           "roleId": "1567289254374285445",
           "label": "⏱️ Driver",
-          "members": []
+          "members": [
+            {
+              "id": "822316513524056087",
+              "name": "𝓨𝓲𝓷"
+            },
+            {
+              "id": "972070626040872980",
+              "name": "theodoggggg"
+            }
+          ]
         },
         "reserve": {
           "roleId": "1567289260611215421",
@@ -62,7 +76,12 @@
         "engineer": {
           "roleId": "1567481658729308191",
           "label": "🔧 Engineer",
-          "members": []
+          "members": [
+            {
+              "id": "1306653271569727641",
+              "name": "Heeyomi09"
+            }
+          ]
         },
         "driver": {
           "roleId": "1567289254374285445",
@@ -70,7 +89,7 @@
           "members": [
             {
               "id": "1033809952814420059",
-              "name": "Mirinda"
+              "name": "Mirinda drink it"
             },
             {
               "id": "1307001657564987412",
@@ -100,7 +119,12 @@
         "boss": {
           "roleId": "1567289241824657429",
           "label": "💼 Team Boss",
-          "members": []
+          "members": [
+            {
+              "id": "1479752651590864909",
+              "name": "Gearhead"
+            }
+          ]
         },
         "principal": {
           "roleId": "1567289247952801842",
@@ -115,7 +139,20 @@
         "driver": {
           "roleId": "1567289254374285445",
           "label": "⏱️ Driver",
-          "members": []
+          "members": [
+            {
+              "id": "993949539151134741",
+              "name": "Xythart"
+            },
+            {
+              "id": "1357877166448185356",
+              "name": "Drc"
+            },
+            {
+              "id": "1528330468829958206",
+              "name": "Zemx"
+            }
+          ]
         },
         "reserve": {
           "roleId": "1567289260611215421",
@@ -156,8 +193,8 @@
           "label": "⏱️ Driver",
           "members": [
             {
-              "id": "1523813171490455592",
-              "name": "Guizin"
+              "id": "1541526912294457472",
+              "name": "Toast"
             }
           ]
         },
@@ -344,7 +381,12 @@
         "boss": {
           "roleId": "1567289241824657429",
           "label": "💼 Team Boss",
-          "members": []
+          "members": [
+            {
+              "id": "1479752651590864909",
+              "name": "Gearhead"
+            }
+          ]
         },
         "principal": {
           "roleId": "1567289247952801842",
@@ -403,7 +445,16 @@
         "driver": {
           "roleId": "1567289254374285445",
           "label": "⏱️ Driver",
-          "members": []
+          "members": [
+            {
+              "id": "1483872903765164143",
+              "name": "Bence"
+            },
+            {
+              "id": "1573973052822257725",
+              "name": "Chikiboi"
+            }
+          ]
         },
         "reserve": {
           "roleId": "1567289260611215421",
@@ -601,7 +652,11 @@
           "members": [
             {
               "id": "1049326340337315904",
-              "name": "El Kebabs…"
+              "name": "El Kebabs (Hello245155)"
+            },
+            {
+              "id": "1089804934465204254",
+              "name": "AObro13"
             }
           ]
         },
@@ -881,7 +936,16 @@
         "stewards": {
           "roleId": "1567287682839613450",
           "label": "⚖️ Steward",
-          "members": []
+          "members": [
+            {
+              "id": "925812610274852934",
+              "name": "Octi"
+            },
+            {
+              "id": "1363153265612554543",
+              "name": "Aggos6"
+            }
+          ]
         }
       }
     }

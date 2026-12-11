@@ -1,7 +1,6 @@
 name: Update lineups
 
 on:
-  push:
   schedule:
     - cron: "17 */5 * * *"
   workflow_dispatch:

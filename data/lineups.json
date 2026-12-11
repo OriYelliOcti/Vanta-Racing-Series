@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:30:16+00:00",
+  "generatedAt": "2026-12-11T20:36:53+00:00",
   "source": "discord-roles",
   "guildId": "1567277556661616770",
   "teams": [
@@ -946,16 +946,7 @@
         "stewards": {
           "roleId": "1567287682839613450",
           "label": "⚖️ Steward",
-          "members": [
-            {
-              "id": "925812610274852934",
-              "name": "Octi"
-            },
-            {
-              "id": "1363153265612554543",
-              "name": "Aggos6"
-            }
-          ]
+          "members": []
         }
       }
     }

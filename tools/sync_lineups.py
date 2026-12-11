@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Sync VRS lineups from Discord roles into data/lineups.json.
 
-Run it on the machine that holds the bot token, every five hours:
+The GitHub workflow .github/workflows/update-lineups.yml runs it every five
+hours with the DISCORD_TOKEN secret. To run it by hand on the machine that
+holds the bot token:
 
-    */5 * * * * cd ~/vrs-site && ~/vanta-bot/.venv/bin/python tools/sync_lineups.py --push
+    VRS_TOKEN_FILE=~/vrs-token.txt python tools/sync_lineups.py
 
 Team membership comes from the team role (McLaren, Ferrari, ... , FIA), the slot
 comes from the staff role (Team Boss, Team Principal, Driver, Reserve, Pit Crew,
@@ -116,8 +118,6 @@ def members():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--push", action="store_true", help="POST the result to the bridge")
-    parser.add_argument("--bridge", default=os.getenv("VRS_BRIDGE", "http://127.0.0.1:8787"))
     args = parser.parse_args()
 
     roles = call(f"/guilds/{GUILD_ID}/roles") or []
@@ -183,22 +183,6 @@ def main():
         json.dump(payload, handle, indent=2, ensure_ascii=False)
     filled = sum(len(s["members"]) for t in teams for s in t["slots"].values())
     print(f"wrote {path} — {len(teams)} teams, {filled} filled seats")
-
-    if args.push:
-        request = urllib.request.Request(
-            args.bridge.rstrip("/") + "/publish",
-            data=json.dumps({"kind": "lineups", "lineups": payload}).encode(),
-            method="POST",
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + os.getenv("VRS_BRIDGE_TOKEN", ""),
-            },
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=20) as response:
-                print("bridge:", response.status, response.read()[:200].decode("utf-8", "replace"))
-        except Exception as error:  # noqa: BLE001 - reported, not raised
-            print("bridge push failed:", error)
 
 
 if __name__ == "__main__":

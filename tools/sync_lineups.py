@@ -60,6 +60,18 @@ ORG_SLOTS = {
     ],
 }
 
+# The role names that fill each FIA seat. An assistant badge belongs to the
+# seat it assists, so the site shows those holders in the same block.
+ORG_SLOT_ROLES = {
+    "fia": {
+        "president": ("FIA President",),
+        "assistants": ("FIA Assistant President", "FIA Assistant"),
+        "directors": ("FIA Director", "FIA Assistant Director"),
+        "safety": ("FIA Safety Car",),
+        "stewards": ("FIA Steward", "Steward"),
+    },
+}
+
 
 def token():
     direct = os.getenv("DISCORD_TOKEN", "").strip()
@@ -106,6 +118,24 @@ def role_id(roles, suffix):
     return None, None
 
 
+def roles_named(roles, names):
+    """Every role whose name is one of these names, or ends with one.
+
+    The full role name is checked before a shorter suffix, so "FIA Director"
+    wins over "Director" and an assistant badge never takes the seat itself.
+    """
+    found = []
+    for wanted in names:
+        wanted = wanted.casefold()
+        for role in roles:
+            name = role["name"].casefold()
+            if (name == wanted or name.endswith(" " + wanted)) and all(
+                role["id"] != other["id"] for other in found
+            ):
+                found.append(role)
+    return found
+
+
 def members():
     out, after = [], "0"
     while True:
@@ -125,10 +155,16 @@ def main():
     print(f"{len(roles)} roles, {len(people)} members")
 
     slot_roles = {}
-    for key, label in SLOTS + [s for extra in ORG_SLOTS.values() for s in extra]:
+    for key, label in SLOTS:
         rid, name = role_id(roles, label)
         if rid:
-            slot_roles[key] = {"id": rid, "label": name}
+            slot_roles[key] = [{"id": rid, "label": name}]
+    for mapping in ORG_SLOT_ROLES.values():
+        for key, names in mapping.items():
+            slot_roles[key] = [
+                {"id": role["id"], "label": role["name"]}
+                for role in roles_named(roles, names)
+            ]
 
     teams = []
     for team_key, team_name, division in TEAMS:
@@ -143,7 +179,7 @@ def main():
         }
         team_slots = ORG_SLOTS[team_key] if team_key in ORG_SLOTS else SLOTS
         for slot_key, slot_label in team_slots:
-            info = slot_roles.get(slot_key, {})
+            info = (slot_roles.get(slot_key) or [{}])[0]
             entry["slots"][slot_key] = {
                 "roleId": info.get("id"),
                 "label": info.get("label", slot_label),
@@ -163,8 +199,15 @@ def main():
                     name = (user.get("global_name") or user.get("username") or "").strip() or name
                 display = name or display
                 for slot_key, slot_label in team_slots:
-                    rid = slot_roles.get(slot_key, {}).get("id")
-                    if rid and rid in person.get("roles", []):
+                    rid = next(
+                        (
+                            info["id"]
+                            for info in slot_roles.get(slot_key) or []
+                            if info["id"] in person.get("roles", [])
+                        ),
+                        None,
+                    )
+                    if rid:
                         entry["slots"][slot_key]["members"].append(
                             {"id": user.get("id"), "name": display}
                         )

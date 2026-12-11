@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T17:59:41+00:00",
+  "generatedAt": "2026-12-11T20:30:16+00:00",
   "source": "discord-roles",
   "guildId": "1567277556661616770",
   "teams": [
@@ -914,23 +914,33 @@
       "roleName": "🏁 FIA",
       "slots": {
         "president": {
-          "roleId": null,
-          "label": "President",
-          "members": []
+          "roleId": "1581042621902758039",
+          "label": "🏛️ FIA President",
+          "members": [
+            {
+              "id": "1363153265612554543",
+              "name": "Aggos6"
+            }
+          ]
         },
         "assistants": {
-          "roleId": null,
-          "label": "Assistant",
-          "members": []
+          "roleId": "1581042625941864653",
+          "label": "🧑‍✈️ FIA Assistant President",
+          "members": [
+            {
+              "id": "925812610274852934",
+              "name": "Octi"
+            }
+          ]
         },
         "directors": {
-          "roleId": null,
-          "label": "Director",
+          "roleId": "1581042629330731080",
+          "label": "💼 FIA Director",
           "members": []
         },
         "safety": {
-          "roleId": null,
-          "label": "Safety Car",
+          "roleId": "1581042632270946398",
+          "label": "🚓 FIA Safety Car",
           "members": []
         },
         "stewards": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T05:58:06+00:00",
+  "generatedAt": "2026-12-14T01:56:36+00:00",
   "source": "discord-roles",
   "guildId": "1567277556661616770",
   "teams": [
@@ -141,14 +141,6 @@
           "label": "⏱️ Driver",
           "members": [
             {
-              "id": "993949539151134741",
-              "name": "Xythart"
-            },
-            {
-              "id": "1357877166448185356",
-              "name": "Drc"
-            },
-            {
               "id": "1528330468829958206",
               "name": "Zemx"
             }
@@ -235,7 +227,16 @@
         "driver": {
           "roleId": "1567289254374285445",
           "label": "⏱️ Driver",
-          "members": []
+          "members": [
+            {
+              "id": "993949539151134741",
+              "name": "Xythart"
+            },
+            {
+              "id": "1357877166448185356",
+              "name": "Drc"
+            }
+          ]
         },
         "reserve": {
           "roleId": "1567289260611215421",
@@ -926,12 +927,7 @@
         "assistants": {
           "roleId": "1581042625941864653",
           "label": "🧑‍✈️ FIA Assistant President",
-          "members": [
-            {
-              "id": "925812610274852934",
-              "name": "Octi"
-            }
-          ]
+          "members": []
         },
         "directors": {
           "roleId": "1581042629330731080",

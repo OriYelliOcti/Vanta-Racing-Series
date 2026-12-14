@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:56:36+00:00",
+  "generatedAt": "2026-12-14T22:43:39+00:00",
   "source": "discord-roles",
   "guildId": "1567277556661616770",
   "teams": [
@@ -222,7 +222,12 @@
         "engineer": {
           "roleId": "1567481658729308191",
           "label": "🔧 Engineer",
-          "members": []
+          "members": [
+            {
+              "id": "838151849231646721",
+              "name": "SCKIBLES"
+            }
+          ]
         },
         "driver": {
           "roleId": "1567289254374285445",
@@ -494,7 +499,12 @@
         "driver": {
           "roleId": "1567289254374285445",
           "label": "⏱️ Driver",
-          "members": []
+          "members": [
+            {
+              "id": "1386307231133335635",
+              "name": "holo"
+            }
+          ]
         },
         "reserve": {
           "roleId": "1567289260611215421",
@@ -512,8 +522,8 @@
       "key": "prema",
       "name": "Prema Racing",
       "division": "F2",
-      "roleId": null,
-      "roleName": null,
+      "roleId": "1567289368136130590",
+      "roleName": "🏁 Prema Racing",
       "slots": {
         "boss": {
           "roleId": "1567289241824657429",
@@ -590,8 +600,8 @@
       "key": "campos",
       "name": "Campos Racing",
       "division": "F2",
-      "roleId": null,
-      "roleName": null,
+      "roleId": "1567289380543008919",
+      "roleName": "🏁 Campos Racing",
       "slots": {
         "boss": {
           "roleId": "1567289241824657429",
@@ -794,8 +804,8 @@
       "key": "rodin",
       "name": "Rodin Motorsport",
       "division": "F2",
-      "roleId": null,
-      "roleName": null,
+      "roleId": "1567289411643904072",
+      "roleName": "🏁 Rodin Motorsport",
       "slots": {
         "boss": {
           "roleId": "1567289241824657429",
@@ -872,8 +882,8 @@
       "key": "aix",
       "name": "AIX Racing",
       "division": "F2",
-      "roleId": null,
-      "roleName": null,
+      "roleId": "1567289423983284316",
+      "roleName": "🏁 AIX Racing",
       "slots": {
         "boss": {
           "roleId": "1567289241824657429",

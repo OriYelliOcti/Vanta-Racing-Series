@@ -29,6 +29,7 @@ GUILD_ID = os.getenv("VRS_GUILD_ID", "1567277556661616770")
 TOKEN_FILE = os.getenv("VRS_TOKEN_FILE", os.path.expanduser("~/vrs-token.txt"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
+FIA_SEATS_FILE = os.path.join(DATA, "fia_seats.json")
 
 TEAMS = [
     ("mclaren", "McLaren", "F1"), ("ferrari", "Ferrari", "F1"),
@@ -146,6 +147,30 @@ def members():
         after = page[-1]["user"]["id"]
 
 
+def apply_fia_overrides(teams):
+    """Keep the FIA office seats from data/fia_seats.json after the role sync.
+
+    Discord badges can be missing or renamed; the league's FIA seats are fixed in
+    the data file so the site always shows the current office holders.
+    """
+    try:
+        with open(FIA_SEATS_FILE, encoding="utf-8") as handle:
+            overrides = json.load(handle).get("seats") or {}
+    except (FileNotFoundError, ValueError):
+        return
+    team = next((entry for entry in teams if entry["key"] == "fia"), None)
+    if not team or not isinstance(overrides, dict):
+        return
+    for seat, members in overrides.items():
+        if seat not in team["slots"] or not isinstance(members, list):
+            continue
+        team["slots"][seat]["members"] = [
+            {"id": str(member["id"]), "name": str(member["name"])}
+            for member in members
+            if isinstance(member, dict) and member.get("id") and member.get("name")
+        ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     args = parser.parse_args()
@@ -212,6 +237,8 @@ def main():
                             {"id": user.get("id"), "name": display}
                         )
         teams.append(entry)
+
+    apply_fia_overrides(teams)
 
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),

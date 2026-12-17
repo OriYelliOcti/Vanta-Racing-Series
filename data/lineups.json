@@ -930,14 +930,19 @@
           "members": [
             {
               "id": "1363153265612554543",
-              "name": "Aggoon"
+              "name": "Aggos6"
             }
           ]
         },
         "assistants": {
           "roleId": "1581042625941864653",
           "label": "🧑‍✈️ FIA Assistant President",
-          "members": []
+          "members": [
+            {
+              "id": "925812610274852934",
+              "name": "OriYelliOcti"
+            }
+          ]
         },
         "directors": {
           "roleId": "1581042629330731080",

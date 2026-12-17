@@ -1,0 +1,11 @@
+{
+  "_note": "FIA executive seats. tools/sync_lineups.py applies these members after the Discord role sync, so the league's FIA office stays correct even if a Discord badge is missing.",
+  "seats": {
+    "president": [
+      { "id": "1363153265612554543", "name": "Aggos6" }
+    ],
+    "assistants": [
+      { "id": "925812610274852934", "name": "OriYelliOcti" }
+    ]
+  }
+}

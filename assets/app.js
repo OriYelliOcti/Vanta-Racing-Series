@@ -3,6 +3,7 @@ const VRS = (() => {
   const cache = new Map();
 
   // Theme first: set before anything renders so the page never flashes.
+  // Dark is the league's home look; a saved light choice is still respected.
   const THEME_KEY = "vrs-theme";
   function storedTheme() {
     try {
@@ -15,16 +16,14 @@ const VRS = (() => {
     document.documentElement.dataset.theme = theme;
     const btn = document.getElementById("themeToggle");
     if (btn) {
-      btn.textContent = theme === "light" ? "🌙 Dark" : "☀️ Light";
-      btn.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
+      const next = theme === "light" ? "dark" : "light";
+      btn.setAttribute("aria-label", `Switch to ${next} theme`);
+      btn.setAttribute("title", `Switch to ${next} theme`);
     }
   }
   function initTheme() {
     const saved = storedTheme();
-    const system = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
-    applyTheme(saved === "light" || saved === "dark" ? saved : system);
+    applyTheme(saved === "light" || saved === "dark" ? saved : "dark");
   }
   function toggleTheme() {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
@@ -53,9 +52,9 @@ const VRS = (() => {
 
   const NAV = [
     ["index.html", "Home"],
-    ["grid.html", "The grid"],
-    ["seats.html", "Seat board"],
-    ["races.html", "Race centre"],
+    ["grid.html", "Grid"],
+    ["seats.html", "Seats"],
+    ["races.html", "Race Centre"],
     ["fantasy.html", "Fantasy"],
     ["schedule.html", "Calendar"],
     ["news.html", "News"],
@@ -70,37 +69,127 @@ const VRS = (() => {
     location.replace("stewards.html#vrs-FIA");
   }
 
+  const brandMarkup = (label) => `
+    <span class="brand-mark"><img src="assets/vanta-mark.png?v=20261217" alt=""
+      width="344" height="161"></span>
+    <span class="brand-text" ${label ? `aria-hidden="true"` : ""}>
+      <span class="brand-word">Vanta</span>
+      <span class="brand-sub">Racing Series</span>
+    </span>`;
+
   function shell(cfg, active) {
     const links = NAV.map(
       ([href, label]) =>
-        `<a href="${href}" class="${href === active ? "on" : ""}">${label}</a>`
+        `<a href="${href}" class="${href === active ? "on" : ""}"${
+          href === active ? ' aria-current="page"' : ""
+        }>${label}</a>`
     ).join("");
-    const header = `<header class="top"><div class="topbar">
-      <a class="brand" href="index.html" aria-label="Vanta Racing Series home">
-        <img src="assets/vanta-logo.png?v=20261120" alt="Vanta Racing Series"
-          width="900" height="184">
+    const header = `<a class="skip-link" href="#main">Skip to content</a>
+    <header class="top"><div class="topbar">
+      <a class="brand" href="index.html" aria-label="Vanta Racing Series — home">
+        ${brandMarkup(false)}
       </a>
-      <button class="themebtn" id="themeToggle" type="button">Light</button>
-      <nav>${links}</nav></div></header>`;
+      <nav class="nav" id="siteNav" aria-label="Main navigation">${links}</nav>
+      <div class="header-tools">
+        <button class="iconbtn themebtn" id="themeToggle" type="button" aria-label="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path>
+          </svg>
+        </button>
+        <button class="iconbtn menubtn" id="navToggle" type="button"
+          aria-controls="siteNav" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div></header>`;
     document.body.insertAdjacentHTML("afterbegin", header);
+
     const toggle = document.getElementById("themeToggle");
     if (toggle) toggle.addEventListener("click", toggleTheme);
     applyTheme(document.documentElement.dataset.theme || "dark");
-    const footer = `<footer>
-      <div>${esc(cfg.league || "Vanta Racing Series")} · season ${esc(
-      cfg.season || ""
-    )} · built from Discord roles and race data</div>
-      <div class="partner">
-        <img class="partner-mark" src="assets/partner-tarigys-shield.png?v=20261127b"
-          alt="" width="180" height="111">
-        <span class="partner-text">
-          <span class="partner-label">Official partner</span>
-          <img class="partner-word" src="assets/partner-tarigys-wordmark.png?v=20261127b"
-            alt="Tarigy's Motorsport" width="360" height="51">
-          <img class="partner-word partner-word-ink"
-            src="assets/partner-tarigys-wordmark-ink.png?v=20261127b"
-            alt="" aria-hidden="true" width="360" height="51">
-        </span>
+
+    const nav = document.getElementById("siteNav");
+    const navToggle = document.getElementById("navToggle");
+    const closeMenu = () => {
+      if (!nav || !navToggle) return;
+      nav.classList.remove("open");
+      navToggle.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Open menu");
+    };
+    if (nav && navToggle) {
+      navToggle.addEventListener("click", () => {
+        const open = !nav.classList.contains("open");
+        nav.classList.toggle("open", open);
+        navToggle.classList.toggle("open", open);
+        navToggle.setAttribute("aria-expanded", String(open));
+        navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+      nav.addEventListener("click", (event) => {
+        if (event.target.closest("a")) closeMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+      document.addEventListener("click", (event) => {
+        if (nav.classList.contains("open") && !event.target.closest(".top")) closeMenu();
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1080) closeMenu();
+      });
+    }
+
+    const invite = cfg.discordInvite
+      ? `<a class="btn primary small" href="${esc(cfg.discordInvite)}" target="_blank" rel="noopener">Join the Discord</a>`
+      : "";
+    const footer = `<footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Vanta Racing Series — home">
+            ${brandMarkup(false)}
+          </a>
+          <p>${esc(cfg.league || "Vanta Racing Series")} is a Roblox racing league run in
+          Formula Venturi 26. Every seat, signing and result is written down.</p>
+          ${invite}
+        </div>
+        <div class="footer-col">
+          <h3>League</h3>
+          <a href="grid.html">The grid</a>
+          <a href="seats.html">Seat board</a>
+          <a href="news.html">News</a>
+          <a href="rules.html">Rules</a>
+        </div>
+        <div class="footer-col">
+          <h3>Season ${esc(cfg.season || "")}</h3>
+          <a href="races.html">Race centre</a>
+          <a href="schedule.html">Calendar</a>
+          <a href="fantasy.html">Fantasy</a>
+          <a href="rules.html#signing-up">How to join</a>
+        </div>
+        <div class="footer-col">
+          <div class="partner">
+            <img class="partner-mark" src="assets/partner-tarigys-shield.png?v=20261127b"
+              alt="" width="180" height="111">
+            <span class="partner-text">
+              <span class="partner-label">Official partner</span>
+              <img class="partner-word" src="assets/partner-tarigys-wordmark.png?v=20261127b"
+                alt="Tarigy's Motorsport" width="360" height="51">
+              <img class="partner-word partner-word-ink"
+                src="assets/partner-tarigys-wordmark-ink.png?v=20261127b"
+                alt="" aria-hidden="true" width="360" height="51">
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>${esc(cfg.league || "Vanta Racing Series")} · Season ${esc(cfg.season || "")}</span>
+        <span>Built from Discord roles and race data</span>
       </div>
     </footer>`;
     document.body.insertAdjacentHTML("beforeend", footer);
@@ -123,6 +212,88 @@ const VRS = (() => {
   }
   const colorOf = (pal, key) => (pal && pal[key] && pal[key].color) || "#7a8698";
   const codeOf = (pal, key) => (pal && pal[key] && pal[key].code) || "";
+
+  const SLOT_CODES = {
+    boss: "OWN",
+    principal: "TP",
+    engineer: "ENG",
+    driver: "D",
+    reserve: "RD",
+    crew: "CREW",
+    president: "PRES",
+    assistants: "ASST",
+    directors: "DIR",
+    safety: "SC",
+    stewards: "STWD",
+  };
+  const SLOT_ROLES = {
+    boss: "Team Owner",
+    principal: "Team Principal",
+    engineer: "Engineer",
+    driver: "Race Driver",
+    reserve: "Reserve Driver",
+    crew: "Pit Crew",
+    president: "FIA President",
+    assistants: "Assistant President",
+    directors: "FIA Director",
+    safety: "Safety Car",
+    stewards: "FIA Steward",
+  };
+  function slotCode(slot) {
+    if (!slot) return "SEAT";
+    if (SLOT_CODES[slot.key]) return SLOT_CODES[slot.key];
+    const plain = String(slot.code || "").replace(/[^\x20-\x7E]/g, "").trim();
+    return (plain || String(slot.label || slot.key || "SEAT").slice(0, 4)).toUpperCase();
+  }
+  function slotRole(slot) {
+    if (!slot) return "Seat";
+    return SLOT_ROLES[slot.key] || slot.label || slot.key;
+  }
+  function slotApplies(slot, team) {
+    return slot.teams ? slot.teams.includes(team.key) : team.division !== "FIA";
+  }
+
+  const COUNTRY_CODES = {
+    italy: "IT",
+    "saudi arabia": "SA",
+    malaysia: "MY",
+    macau: "MO",
+    uae: "AE",
+    "united arab emirates": "AE",
+    turkey: "TR",
+    singapore: "SG",
+    netherlands: "NL",
+  };
+  function countryCode(country) {
+    const key = String(country || "").trim().toLowerCase();
+    if (COUNTRY_CODES[key]) return COUNTRY_CODES[key];
+    const letters = String(country || "").replace(/[^A-Za-z]/g, "");
+    return letters.slice(0, 2).toUpperCase() || "GP";
+  }
+
+  /** Dates in the data are either YYYY-MM-DD or ISO timestamps. Show them in UTC. */
+  function dateLabel(value) {
+    const text = String(value || "").trim();
+    if (!text) return "";
+    const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+    const when = dateOnly
+      ? new Date(Date.UTC(+dateOnly[1], +dateOnly[2] - 1, +dateOnly[3]))
+      : new Date(text);
+    if (Number.isNaN(when.getTime())) return text;
+    const options = dateOnly
+      ? { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }
+      : {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+          timeZone: "UTC",
+        };
+    const out = when.toLocaleString("en-GB", options).replace(",", "");
+    return dateOnly ? out : `${out} UTC`;
+  }
 
   function demoBanner(rounds) {
     if (!rounds.some((r) => r.demo)) return "";
@@ -206,19 +377,21 @@ const VRS = (() => {
     if (dated.length) {
       const r = dated[0];
       return {
-        title: `${r.flag || "🏁"} ${r.circuit || "TBA"}`,
+        title: r.circuit || "TBA",
         subtitle: `Round ${r.round}${r.country ? " · " + r.country : ""}`,
         date: r.date,
         note: r.note || "",
+        country: r.country || "",
       };
     }
     const e = cfg.nextEvent;
     if (e && e.start && new Date(e.start).getTime() > now) {
       return {
-        title: `${e.flag || "🏁"} ${e.label || "Next session"}`,
+        title: e.label || "Next session",
         subtitle: e.circuit || "",
         date: e.start,
         note: e.detail || "",
+        country: e.country || "",
       };
     }
     return null;
@@ -229,21 +402,20 @@ const VRS = (() => {
     if (!event) {
       return `<div class="countdown">
         <div class="cdlabel">Next session</div>
-        <div class="cdtitle">No date set yet</div>
-        <p class="small muted" style="margin:0">Rounds get a date once the grid is
-        there. Until then the calendar is the track list.</p>
+        <div class="cdtitle">Date to be announced</div>
+        <p class="cdmeta">Rounds get a date once the grid is there. Until then the
+        calendar is the track list.</p>
+        <a class="cdlink" href="schedule.html">View the calendar →</a>
       </div>`;
     }
     const id = "cd" + Math.random().toString(36).slice(2, 8);
-    const when = new Date(event.date);
-    const stamp = when.toLocaleString(undefined, {
-      weekday: "short", day: "numeric", month: "short",
-      hour: "2-digit", minute: "2-digit",
-    });
+    const stamp = dateLabel(event.date);
     const box = `<div class="countdown" id="${id}" data-at="${esc(event.date)}">
       <div class="cdlabel">Next session</div>
       <div class="cdtitle">${esc(event.title)}</div>
-      <div class="small muted">${esc(event.subtitle)}${event.subtitle && stamp ? " · " : ""}${esc(stamp)}${event.note ? " · " + esc(event.note) : ""}</div>
+      <p class="cdmeta">${esc(event.subtitle)}${event.subtitle && stamp ? " · " : ""}${esc(
+        stamp
+      )}${event.note ? " · " + esc(event.note) : ""}</p>
       <div class="cdgrid">
         <div class="cdcell"><b data-u="d">0</b><span>days</span></div>
         <div class="cdcell"><b data-u="h">0</b><span>hours</span></div>
@@ -296,6 +468,7 @@ const VRS = (() => {
   return {
     json, esc, shell, divisionChip, demoBanner, computeStandings, rowPoints, teamName,
     palette, colorOf, codeOf, nextEvent, countdown, fail, applyTheme, toggleTheme,
+    slotCode, slotRole, slotApplies, countryCode, dateLabel,
   };
 })();
 

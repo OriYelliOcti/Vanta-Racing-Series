@@ -1,8 +1,8 @@
 /* FIA stewarding desk.
  *
- * Kept out of the navigation: the page opens from #vrs-FIA and asks for the FIA
- * password or a GitHub token. Publishing goes to the bridge on the steward's
- * laptop, which owns the Git credential — the browser never asks for a login.
+ * Kept out of the navigation: the page opens from #vrs-FIA and asks only for
+ * the FIA password. Publishing goes to the desk bridge, which owns the GitHub
+ * write credential — the browser never asks for a login or a token.
  */
 (async () => {
   const host = document.getElementById("app");
@@ -63,16 +63,16 @@
       host.innerHTML = `
         <h1>FIA stewarding</h1>
         <p class="lead">This desk is kept out of the navigation on purpose. It is
-        the extra door: unlock it, enter a result or a decision, and the bridge on
-        the steward laptop commits and pushes it. No GitHub login needed.</p>
+        the extra door: unlock it, enter a result or a decision, and the desk bridge
+        commits and pushes it. No GitHub login or token needed.</p>
         <div class="card" style="max-width:440px">
-          <label class="field"><span>Password or GitHub token</span>
+          <label class="field"><span>FIA password</span>
             <input id="password" type="password" autocomplete="off"
               placeholder="FIA password"></label>
           <div class="row"><button class="primary" id="enter">Unlock desk</button></div>
           <div id="lockState" style="margin-top:12px">${box}</div>
-          <p class="small muted" style="margin:12px 0 0">Both the FIA password and the
-          league's GitHub token open the desk. <span style="opacity:.7">build 20261119</span></p>
+          <p class="small muted" style="margin:12px 0 0">Use the league's FIA password.
+          <span style="opacity:.7">build 20261217</span></p>
         </div>`;
       const input = document.getElementById("password");
       input.focus();
@@ -80,7 +80,7 @@
         const password = input.value.trim();
         const out = document.getElementById("lockState");
         if (!password) {
-          out.innerHTML = `<div class="err">Enter the password or token.</div>`;
+          out.innerHTML = `<div class="err">Enter the FIA password.</div>`;
           return;
         }
         out.innerHTML = `<div class="warn">Checking the desk…</div>`;
@@ -96,10 +96,9 @@
         } catch (error) {
           out.innerHTML =
             error.status === 401
-              ? `<div class="err"><b>Wrong password or token.</b> Try again.</div>`
+              ? `<div class="err"><b>Wrong password.</b> Try again.</div>`
               : `<div class="err"><b>Desk unreachable.</b> ${VRS.esc(error.message)}<br>
-                 <span class="small">The bridge must run on the steward laptop:
-                 <code>python tools/desk_server.py</code></span></div>`;
+                 <span class="small">Check your connection and try again.</span></div>`;
         }
       };
       document.getElementById("enter").addEventListener("click", submit);
@@ -730,7 +729,7 @@
           session = {};
           lockScreen(
             error.status === 401
-              ? `<div class="err">The saved password or token is no longer valid.</div>`
+              ? `<div class="err">The saved password is no longer valid.</div>`
               : `<div class="warn">Desk not reachable right now.</div>`
           );
         });

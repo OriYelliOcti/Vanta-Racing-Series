@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T05:03:21+00:00",
+  "generatedAt": "2026-12-20T10:51:42+00:00",
   "source": "discord-roles",
   "guildId": "1567277556661616770",
   "teams": [
@@ -172,7 +172,12 @@
         "boss": {
           "roleId": "1567289241824657429",
           "label": "💼 Team Boss",
-          "members": []
+          "members": [
+            {
+              "id": "1061187431770112041",
+              "name": "Izul"
+            }
+          ]
         },
         "principal": {
           "roleId": "1567289247952801842",

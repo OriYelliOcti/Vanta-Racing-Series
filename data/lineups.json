@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:43:56+00:00",
+  "generatedAt": "2026-12-22T20:52:02+00:00",
   "source": "discord-roles",
   "guildId": "1567277556661616770",
   "teams": [
@@ -516,12 +516,7 @@
         "driver": {
           "roleId": "1567289254374285445",
           "label": "⏱️ Driver",
-          "members": [
-            {
-              "id": "1386307231133335635",
-              "name": "holo"
-            }
-          ]
+          "members": []
         },
         "reserve": {
           "roleId": "1567289260611215421",

@@ -9,7 +9,8 @@
           {
             "pos": 1,
             "driver": "Mirinda drink it",
-            "team": "ferrari"
+            "team": "ferrari",
+            "fastestLap": true
           },
           {
             "pos": 2,
@@ -19,7 +20,8 @@
           {
             "pos": 3,
             "driver": "Kimi",
-            "team": "mclaren"
+            "team": "mclaren",
+            "pole": true
           },
           {
             "pos": 4,
@@ -30,12 +32,6 @@
             "pos": 5,
             "driver": "Zemx",
             "team": "red_bull_racing"
-          },
-          {
-            "pos": 6,
-            "driver": "Drc",
-            "team": "aston_martin",
-            "note": "DSQ"
           }
         ]
       }

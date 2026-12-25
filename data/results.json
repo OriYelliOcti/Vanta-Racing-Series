@@ -25,13 +25,13 @@
           },
           {
             "pos": 4,
-            "driver": "Gettingoe",
-            "team": "alpine"
+            "driver": "Zemx",
+            "team": "red_bull_racing"
           },
           {
             "pos": 5,
-            "driver": "Zemx",
-            "team": "red_bull_racing"
+            "driver": "Gettingoe",
+            "team": "alpine"
           }
         ]
       }

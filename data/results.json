@@ -1,4 +1,44 @@
 {
   "_note": "Published race results, one entry per round with divisions.F1 / divisions.F2 arrays of {pos, driver, team, fastestLap?, pole?, note?}. Empty until the first race weekend.",
-  "rounds": []
+  "rounds": [
+    {
+      "round": 1,
+      "name": "Monza",
+      "divisions": {
+        "F1": [
+          {
+            "pos": 1,
+            "driver": "Mirinda drink it",
+            "team": "ferrari"
+          },
+          {
+            "pos": 2,
+            "driver": "Xythart",
+            "team": "aston_martin"
+          },
+          {
+            "pos": 3,
+            "driver": "Kimi",
+            "team": "mclaren"
+          },
+          {
+            "pos": 4,
+            "driver": "Gettingoe",
+            "team": "alpine"
+          },
+          {
+            "pos": 5,
+            "driver": "Zemx",
+            "team": "red_bull_racing"
+          },
+          {
+            "pos": 6,
+            "driver": "Drc",
+            "team": "aston_martin",
+            "note": "DSQ"
+          }
+        ]
+      }
+    }
+  ]
 }
